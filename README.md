@@ -26,7 +26,7 @@ This project provides a FastMCP server that exposes Miro API endpoints as tools 
 - A Miro API token
 - A Miro board ID
 
-## Installation
+## Installation without Docker
 
 1. Clone the repository:
    ```
@@ -43,9 +43,12 @@ This project provides a FastMCP server that exposes Miro API endpoints as tools 
    ```
    MIRO_API_TOKEN=your_miro_api_token
    MIRO_BOARD_ID=your_miro_board_id
+
+   # Optional, port
+   PORT=3000
    ```
 
-## Usage
+### Usage
 
 1. Start the server:
    ```
@@ -62,6 +65,16 @@ This project provides a FastMCP server that exposes Miro API endpoints as tools 
 2. The server will start at `http://localhost:8899/sse`
 
 3. AI agents can now use the exposed Miro API tools through the MCP protocol
+
+## Using with Docker
+
+```
+# The exact command depends on your Docker version
+docker compose up -d
+docker-compose up -d
+
+# Server should be up in default port or the one you chose
+```
 
 ## API Tools
 
