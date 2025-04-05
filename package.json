@@ -1,0 +1,32 @@
+{
+  "name": "mcp-server-miro",
+  "version": "1.0.0",
+  "main": "dist/server.js",
+  "scripts": {
+    "start": "node dist/server.js",
+    "build": "tsc",
+    "dev": "tsx src/server.ts",
+    "lint": "eslint . --ext .ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^9.24.0",
+    "@types/node": "^22.14.0",
+    "eslint": "^9.24.0",
+    "globals": "^16.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.29.0"
+  },
+  "dependencies": {
+    "@mirohq/miro-api": "^2.2.4",
+    "axios": "^1.8.4",
+    "dotenv": "^16.4.7",
+    "fastmcp": "^1.21.0",
+    "zod": "^3.24.2"
+  },
+  "description": ""
+}
