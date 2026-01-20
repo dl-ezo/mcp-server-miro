@@ -78,42 +78,48 @@ docker-compose up -d
 
 ## Using with Claude Code
 
-This MCP server can be automatically started by Claude Code using Docker. This is the recommended approach as it ensures a clean, isolated environment.
+This MCP server can be automatically started by Claude Code using Docker Compose. This is the recommended approach as it ensures a clean, isolated environment.
 
 ### Setup
 
-1. First, build the Docker image:
+1. First, create a `.env` file with your Miro credentials:
    ```bash
-   docker build -t miro-mcp-server .
+   MIRO_API_TOKEN=your_miro_api_token_here
+   MIRO_BOARD_ID=your_miro_board_id_here
    ```
 
-2. Add the server to Claude Code:
+2. Build the Docker image:
+   ```bash
+   docker compose build
+   ```
+
+3. Add the server to Claude Code:
    ```bash
    claude mcp add miro-server
    ```
 
-3. Configure the server with the following settings:
+4. Configure the server with the following settings:
    ```json
    {
      "mcpServers": {
        "miro-server": {
          "command": "docker",
          "args": [
+           "compose",
+           "-f",
+           "/path/to/mcp-server-miro/docker-compose.yml",
            "run",
            "--rm",
-           "-i",
-           "-e", "MIRO_API_TOKEN=your_miro_api_token_here",
-           "-e", "MIRO_BOARD_ID=your_miro_board_id_here",
-           "miro-mcp-server"
+           "mcp-server"
          ]
        }
      }
    }
    ```
 
-   Replace `your_miro_api_token_here` and `your_miro_board_id_here` with your actual credentials.
+   Replace `/path/to/mcp-server-miro/` with the absolute path to this repository.
 
-4. Restart Claude Code. The MCP server will automatically start when Claude Code launches.
+5. Restart Claude Code. The MCP server will automatically start when Claude Code launches.
 
 ### Getting Your Miro Credentials
 
