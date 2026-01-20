@@ -24,6 +24,5 @@ RUN npm install --production --ignore-scripts
 # Copy compiled code from builder stage
 COPY --from=builder /app/dist ./dist
 
-# Expose port and run the application
-EXPOSE ${PORT:-8899}
+# Run the application
 CMD ["node", "dist/server.js"]

@@ -7,7 +7,6 @@ dotenv.config();
 
 const miroApiToken = process.env.MIRO_API_TOKEN;
 const miroBoardId = process.env.MIRO_BOARD_ID;
-const port = process.env.PORT ? parseInt(process.env.PORT) : 8899;
 
 if (!miroApiToken) {
     console.error('MIRO_API_TOKEN is not defined in the environment variables.');

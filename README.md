@@ -43,9 +43,6 @@ This project provides a FastMCP server that exposes Miro API endpoints as tools 
    ```
    MIRO_API_TOKEN=your_miro_api_token
    MIRO_BOARD_ID=your_miro_board_id
-
-   # Optional, port
-   PORT=3000
    ```
 
 ### Usage
