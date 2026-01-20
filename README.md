@@ -62,7 +62,7 @@ This project provides a FastMCP server that exposes Miro API endpoints as tools 
    npm start
    ```
 
-2. The server will start at `http://localhost:8899/sse`
+2. The server will start in stdio mode and communicate via stdin/stdout
 
 3. AI agents can now use the exposed Miro API tools through the MCP protocol
 
@@ -75,6 +75,50 @@ docker-compose up -d
 
 # Server should be up in default port or the one you chose
 ```
+
+## Using with Claude Code
+
+This MCP server can be automatically started by Claude Code using Docker. This is the recommended approach as it ensures a clean, isolated environment.
+
+### Setup
+
+1. First, build the Docker image:
+   ```bash
+   docker build -t miro-mcp-server .
+   ```
+
+2. Add the server to Claude Code:
+   ```bash
+   claude mcp add miro-server
+   ```
+
+3. Configure the server with the following settings:
+   ```json
+   {
+     "mcpServers": {
+       "miro-server": {
+         "command": "docker",
+         "args": [
+           "run",
+           "--rm",
+           "-i",
+           "-e", "MIRO_API_TOKEN=your_miro_api_token_here",
+           "-e", "MIRO_BOARD_ID=your_miro_board_id_here",
+           "miro-mcp-server"
+         ]
+       }
+     }
+   }
+   ```
+
+   Replace `your_miro_api_token_here` and `your_miro_board_id_here` with your actual credentials.
+
+4. Restart Claude Code. The MCP server will automatically start when Claude Code launches.
+
+### Getting Your Miro Credentials
+
+- **MIRO_API_TOKEN**: Generate from [Miro Developer Portal](https://developers.miro.com/)
+- **MIRO_BOARD_ID**: Found in your board URL: `https://miro.com/app/board/{BOARD_ID}/`
 
 ## API Tools
 

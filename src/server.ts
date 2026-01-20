@@ -1130,13 +1130,9 @@ server.addTool({
 
 
 // --- Start the server ---
-console.log('Starting Miro MCP Server (Explicit)...');
+console.error('Starting Miro MCP Server...');
 server.start({
-    transportType: 'sse',
-    sse: {
-        endpoint: '/sse',
-        port: port
-    }
+    transportType: 'stdio'
 });
 
-console.log('Miro MCP Server (Explicit) started successfully on port ' + port + '.');
+console.error('Miro MCP Server started successfully in stdio mode.');
