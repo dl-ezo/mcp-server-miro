@@ -7,7 +7,6 @@ dotenv.config();
 
 const miroApiToken = process.env.MIRO_API_TOKEN;
 const miroBoardId = process.env.MIRO_BOARD_ID;
-const port = process.env.PORT ? parseInt(process.env.PORT) : 8899;
 
 if (!miroApiToken) {
     console.error('MIRO_API_TOKEN is not defined in the environment variables.');
@@ -1130,13 +1129,9 @@ server.addTool({
 
 
 // --- Start the server ---
-console.log('Starting Miro MCP Server (Explicit)...');
+console.error('Starting Miro MCP Server...');
 server.start({
-    transportType: 'sse',
-    sse: {
-        endpoint: '/sse',
-        port: port
-    }
+    transportType: 'stdio'
 });
 
-console.log('Miro MCP Server (Explicit) started successfully on port ' + port + '.');
+console.error('Miro MCP Server started successfully in stdio mode.');

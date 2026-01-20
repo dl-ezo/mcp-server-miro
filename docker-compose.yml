@@ -1,13 +1,10 @@
 services:
-  app:
+  mcp-server:
     build:
       context: .
       dockerfile: Dockerfile
-    ports:
-      - "${PORT:-8899}:${PORT:-8899}"
-    volumes:
-      - .:/app
-      - /app/node_modules
-    restart: unless-stopped
+    stdin_open: true
     env_file:
       - .env
+    # For stdio mode, no ports or restart needed
+    # Use: docker compose run --rm mcp-server
